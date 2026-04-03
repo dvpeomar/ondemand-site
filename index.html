@@ -1,0 +1,1238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnDemand Management — Your Property, Our Expertise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0f0e;
+    --cream: #f5f0e8;
+    --warm: #e8dfc9;
+    --gold: #c9a84c;
+    --gold-light: #e2c97e;
+    --sage: #4a5c4e;
+    --sage-light: #6b7f6e;
+    --rust: #8b4a2f;
+    --off-white: #faf8f4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-size: 0.65rem;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--cream) !important;
+    opacity: 1 !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--sage) !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 7rem 5rem 4rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(74,92,78,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.55);
+    max-width: 380px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    color: rgba(245,240,232,0.6);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .btn-outline:hover { color: var(--cream); }
+  .btn-outline svg { transition: transform 0.2s; }
+  .btn-outline:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--warm);
+  }
+
+  .hero-css-visual {
+    width: 100%; height: 100%;
+    background:
+      linear-gradient(135deg, #1a2420 0%, #2d3d35 40%, #1e2e28 70%, #0d1a15 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-css-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(201,168,76,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(74,92,78,0.3) 0%, transparent 50%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.015) 40px,
+        rgba(255,255,255,0.015) 41px
+      );
+  }
+
+  .hero-css-visual::after {
+    content: '';
+    position: absolute;
+    bottom: 10%; left: 10%;
+    width: 80%; height: 65%;
+    border: 1px solid rgba(201,168,76,0.15);
+    box-shadow:
+      inset 0 0 60px rgba(201,168,76,0.05),
+      0 0 80px rgba(201,168,76,0.08);
+    background:
+      linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+
+  .hiw-css-visual {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #2c2418 0%, #3d3020 40%, #1e1a10 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hiw-css-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 10% 80%, rgba(139,74,47,0.15) 0%, transparent 40%),
+      repeating-linear-gradient(
+        -30deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.012) 60px,
+        rgba(255,255,255,0.012) 61px
+      );
+  }
+
+  .hiw-css-visual::after {
+    content: '';
+    position: absolute;
+    top: 15%; left: 15%;
+    width: 70%; height: 55%;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, transparent 70%);
+    box-shadow: inset 0 0 40px rgba(201,168,76,0.06);
+  }
+
+  .hero-img-container {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.3s forwards;
+    pointer-events: none;
+  }
+
+  .hero-img-container img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.8);
+  }
+
+  .hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(13,15,14,0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-stat-card {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 2rem;
+    background: rgba(245,240,232,0.95);
+    backdrop-filter: blur(10px);
+    padding: 1.2rem 1.5rem;
+    border-radius: 4px;
+    border-left: 3px solid var(--gold);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .hero-stat-card p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-stat-card strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  /* MARQUEE */
+  .marquee-bar {
+    background: var(--sage);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .marquee-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* HOW IT WORKS */
+  .section {
+    padding: 6rem 5rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--sage); }
+
+  .how-it-works {
+    background: var(--off-white);
+  }
+
+  .hiw-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .hiw-left { }
+
+  .hiw-desc {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(13,15,14,0.6);
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem 2rem 1.5rem 0;
+    border-right: 1px solid rgba(13,15,14,0.08);
+    border-bottom: none;
+  }
+
+  .step:last-child { border-right: none; padding-right: 0; }
+  .step:first-child { padding-left: 0; }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.3);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .step:hover .step-num { color: var(--gold); }
+
+  .step-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .step-content p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(13,15,14,0.55);
+  }
+
+  .hiw-right {
+    position: relative;
+    padding-top: 4rem;
+    align-self: stretch;
+  }
+
+  .hiw-img-wrap {
+    position: relative;
+    height: 100%;
+    min-height: 480px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .hiw-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.75);
+    display: block;
+  }
+
+  .hiw-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13,15,14,0.75) 0%, rgba(13,15,14,0.1) 55%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hiw-img-pills {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .hiw-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(245,240,232,0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 3px;
+    padding: 0.7rem 1rem;
+  }
+
+  .hiw-pill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .hiw-pill span {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.85);
+    letter-spacing: 0.03em;
+  }
+
+  .hiw-pill strong {
+    margin-left: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* BENEFITS */
+  .benefits {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .benefits .section-title { color: var(--cream); }
+  .benefits .section-title em { color: var(--gold-light); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .benefit-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(245,240,232,0.08);
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    transition: background 0.3s;
+  }
+
+  .benefit-item:hover { background: rgba(201,168,76,0.05); }
+  .benefit-item:nth-child(3n) { border-right: none; }
+
+  .benefit-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .benefit-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--cream);
+  }
+
+  .benefit-item p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgba(245,240,232,0.45);
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+
+  .contact-left {
+    background: var(--warm);
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-left::before {
+    content: '';
+    position: absolute;
+    bottom: 0; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-left .section-title { margin-bottom: 1.5rem; }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .contact-info-icon {
+    width: 36px; height: 36px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .contact-info-item div p:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-info-item div p:last-child {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .contact-right {
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.88rem;
+    color: rgba(13,15,14,0.5);
+    margin-bottom: 2.5rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group.full { grid-column: span 2; }
+
+  .form-group label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(13,15,14,0.5);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(13,15,14,0.2);
+    padding: 0.7rem 0;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group textarea {
+    resize: none;
+    min-height: 80px;
+  }
+
+  .form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+  }
+
+  .form-submit {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .btn-submit {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    border: none;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-submit:hover { background: var(--sage); transform: translateY(-1px); }
+
+  .form-note {
+    font-size: 0.78rem;
+    color: rgba(13,15,14,0.4);
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .footer-logo span {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    font-weight: 300;
+    margin-top: 0.15rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Scroll reveals */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    background: rgba(74,92,78,0.1);
+    border: 1px solid var(--sage);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--sage);
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .success-msg.show { display: flex; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-right { height: 50vw; min-height: 260px; }
+    .section { padding: 4rem 2rem; }
+    .hiw-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hiw-right { padding-top: 0; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .benefit-item { border-right: none; }
+    .contact { grid-template-columns: 1fr; }
+    .contact-left { padding: 4rem 2rem; }
+    .contact-right { padding: 4rem 2rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem 2rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="38" height="38" rx="4" fill="#0d0f0e"/>
+      <path d="M19 8L28 13.5V21C28 25.5 24 29.5 19 31C14 29.5 10 25.5 10 21V13.5L19 8Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+      <circle cx="19" cy="21" r="3" fill="#c9a84c"/>
+      <path d="M19 24V28" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-logo-text">
+      OnDemand
+      <span>Management LLC</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="scrollToSection('how-it-works');return false;">How It Works</a></li>
+    <li><a href="#" onclick="scrollToSection('benefits');return false;">Benefits</a></li>
+    <li><a href="#" onclick="scrollToSection('faq');return false;">FAQ</a></li>
+    <li><a href="#" onclick="scrollToSection('contact');return false;" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Corporate Property Management</p>
+  <h1 class="hero-title">
+    Your property,<br>
+    <em>our expertise.</em>
+  </h1>
+  <p class="hero-desc">
+    We become your long-term corporate tenant — handling furnishings, maintenance, and vetted professional residents, so you earn more with zero hassle.
+  </p>
+  <div class="hero-actions">
+    <a href="#" onclick="scrollToSection('contact');return false;" class="btn-primary">Inquire Now</a>
+    <a href="#" onclick="scrollToSection('how-it-works');return false;" class="btn-outline">
+      See how it works
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>Guaranteed Rent</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Zero Vacancy Risk</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Professional Residents</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>End-to-End Management</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Pristine Property Condition</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Automated Payments</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>No Landlord Fees</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Guaranteed Rent</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Zero Vacancy Risk</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Professional Residents</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>End-to-End Management</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Pristine Property Condition</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Automated Payments</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>No Landlord Fees</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section how-it-works" id="how-it-works">
+  <div class="hiw-grid">
+    <div class="hiw-left">
+      <p class="section-label reveal">Process</p>
+      <h2 class="section-title reveal">How it <em>works</em></h2>
+      <p class="hiw-desc reveal">We partner with property owners to maximize returns through our proven corporate housing model — turning your unit into a premium, hassle-free asset.</p>
+      
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>We Become Your Tenant</h3>
+            <p>OnDemand signs a long-term lease with you as a stable corporate tenant, eliminating vacancy risk and ensuring consistent income from day one.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Premium Furnishing & Design</h3>
+            <p>We invest in high-end furnishings and curate the space to attract and retain quality traveling professionals.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Vetted Resident Placement</h3>
+            <p>Our curated network of corporate travelers and professionals occupies the unit — thoroughly screened and accountable.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Full Ongoing Management</h3>
+            <p>From recurring professional cleaning to minor maintenance and automated rent — we handle everything, end-to-end.</p>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section benefits" id="benefits">
+  <p class="section-label" style="color: var(--gold)">Why OnDemand</p>
+  <h2 class="section-title">Built for <em>property owners</em><br>who demand more</h2>
+
+  <div class="benefits-grid">
+    <div class="benefit-item reveal">
+      <div class="benefit-num">100%</div>
+      <h3>Guaranteed Occupancy</h3>
+      <p>No vacancy gaps. We commit as your long-term corporate tenant from day one, providing income security you can count on.</p>
+    </div>
+    <div class="benefit-item reveal" style="transition-delay:0.1s">
+      <div class="benefit-num">$0</div>
+      <h3>No Management Fees</h3>
+      <p>Unlike traditional property managers who charge 8–12% monthly, our model is built so you keep more of what you earn.</p>
+    </div>
+    <div class="benefit-item reveal" style="transition-delay:0.2s">
+      <div class="benefit-num">A+</div>
+      <h3>Premium Residents</h3>
+      <p>Corporate travelers, healthcare professionals, and business executives — thoroughly vetted and professionally accountable.</p>
+    </div>
+    <div class="benefit-item reveal" style="transition-delay:0.3s">
+      <div class="benefit-num">24/7</div>
+      <h3>Ongoing Support</h3>
+      <p>From emergency maintenance response to routine cleaning and inspections — we are always on top of your property.</p>
+    </div>
+    <div class="benefit-item reveal" style="transition-delay:0.4s">
+      <div class="benefit-num">↑</div>
+      <h3>Higher Returns</h3>
+      <p>Corporate housing commands a premium over traditional long-term leases, meaning better income for the same property.</p>
+    </div>
+    <div class="benefit-item reveal" style="transition-delay:0.5s">
+      <div class="benefit-num">✓</div>
+      <h3>Hands-Off Ownership</h3>
+      <p>We design, furnish, manage residents, and handle maintenance — you simply collect your check each month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background: var(--off-white)">
+  <p class="section-label reveal">FAQ</p>
+  <h2 class="section-title reveal">Common <em>questions</em></h2>
+
+  <div style="max-width: 700px; margin-top: 3rem;">
+    <div class="faq-item reveal" style="border-bottom: 1px solid rgba(13,15,14,0.1); padding: 1.5rem 0;">
+      <div class="faq-q" style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="toggleFaq(this)">
+        Who is OnDemand Management?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a" style="display:none; margin-top:0.8rem; font-size:0.9rem; line-height:1.7; color:rgba(13,15,14,0.55);">
+        OnDemand Management is a corporate housing operator based in the US. We partner with residential property owners and act as long-term corporate tenants, subletting to vetted traveling professionals and corporate clients.
+      </div>
+    </div>
+    <div class="faq-item reveal" style="border-bottom: 1px solid rgba(13,15,14,0.1); padding: 1.5rem 0;">
+      <div class="faq-q" style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="toggleFaq(this)">
+        What types of properties do you work with?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a" style="display:none; margin-top:0.8rem; font-size:0.9rem; line-height:1.7; color:rgba(13,15,14,0.55);">
+        We work with apartments, condos, townhomes, and single-family homes. Ideal properties are near business districts, medical centers, airports, or other corporate hubs.
+      </div>
+    </div>
+    <div class="faq-item reveal" style="border-bottom: 1px solid rgba(13,15,14,0.1); padding: 1.5rem 0;">
+      <div class="faq-q" style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="toggleFaq(this)">
+        How does rent payment work?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a" style="display:none; margin-top:0.8rem; font-size:0.9rem; line-height:1.7; color:rgba(13,15,14,0.55);">
+        As your corporate tenant, OnDemand Management pays rent directly and on time via automated transfers. You never need to chase a payment or deal with late fees.
+      </div>
+    </div>
+    <div class="faq-item reveal" style="border-bottom: 1px solid rgba(13,15,14,0.1); padding: 1.5rem 0;">
+      <div class="faq-q" style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="toggleFaq(this)">
+        Will my property be well maintained?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a" style="display:none; margin-top:0.8rem; font-size:0.9rem; line-height:1.7; color:rgba(13,15,14,0.55);">
+        Absolutely. Our operations include recurring professional cleaning, minor maintenance coverage, and regular property inspections. Your asset is always kept in premium condition.
+      </div>
+    </div>
+    <div class="faq-item reveal" style="padding: 1.5rem 0;">
+      <div class="faq-q" style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="toggleFaq(this)">
+        How do I get started?
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="faq-a" style="display:none; margin-top:0.8rem; font-size:0.9rem; line-height:1.7; color:rgba(13,15,14,0.55);">
+        Simply fill out the inquiry form below with your property details. Our team will review your information and reach out within 1–2 business days to discuss next steps.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's <em>connect</em></h2>
+    <p style="font-size:0.95rem; line-height:1.7; color:rgba(13,15,14,0.6); max-width:340px; margin-bottom:1rem;">
+      Ready to unlock the full potential of your property? Reach out and our team will walk you through everything.
+    </p>
+
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <p>Email</p>
+          <p>info@ondemandmgmt.com</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <p>Service Area</p>
+          <p>United States</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        </div>
+        <div>
+          <p>Response Time</p>
+          <p>Within 1–2 business days</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <h3 class="form-title">Inquire About Your Property</h3>
+    <p class="form-subtitle">Tell us about your unit and we'll be in touch shortly.</p>
+
+    <div class="form-grid" id="contactForm">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" id="firstName" placeholder="Jane">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" id="lastName" placeholder="Doe">
+      </div>
+      <div class="form-group full">
+        <label>Property Address</label>
+        <input type="text" id="address" placeholder="123 Main St, City, State">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="jane@email.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group full">
+        <label>Type of Property</label>
+        <select id="propertyType">
+          <option value="" disabled selected>Select property type</option>
+          <option>Apartment / Condo</option>
+          <option>Townhome</option>
+          <option>Single-Family Home</option>
+          <option>Multi-Family</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Message (Optional)</label>
+        <textarea id="message" placeholder="Tell us anything else about your property or situation…"></textarea>
+      </div>
+    </div>
+
+    <div class="form-submit">
+      <button class="btn-submit" onclick="handleSubmit()">Submit Inquiry</button>
+      <p class="form-note">No commitment required.<br>We'll reach out within 48 hours.</p>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+      Thanks! We'll be in touch within 1–2 business days.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">
+    OnDemand Management
+    <span>LLC · Est. 2024</span>
+  </a>
+  <ul class="footer-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 OnDemand Management LLC. All rights reserved.</p>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // Scroll reveals
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const answer = el.nextElementSibling;
+    const svg = el.querySelector('svg');
+    const isOpen = answer.style.display === 'block';
+    answer.style.display = isOpen ? 'none' : 'block';
+    svg.style.transform = isOpen ? '' : 'rotate(180deg)';
+    svg.style.transition = 'transform 0.2s';
+  }
+
+  // Form submit
+  function handleSubmit() {
+    const first = document.getElementById('firstName').value;
+    const email = document.getElementById('email').value;
+    if (!first || !email) {
+      alert('Please fill in at least your name and email.');
+      return;
+    }
+    document.getElementById('contactForm').style.opacity = '0.4';
+    document.querySelector('.form-submit').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+  }
+</script>
+</body>
+</html>
